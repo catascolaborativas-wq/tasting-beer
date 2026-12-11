@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06232e">
+<meta name="robots" content="noindex, nofollow">
+<title>Tasting Beer — estilos y maridajes</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  /* Paleta Kit de Marca Catas Colaborativas */
+  :root {
+    --azul: #06232e; --panel: #0b3340; --panel2: #10404f; --borde: #1d5566;
+    --beige: #d1c9a1; --suave: #a9a382; --amarillo: #f7c32f; --rosa: #e32c6c; --turquesa: #1eab9b;
+    --libro: #f7c32f; --regla: #1eab9b;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; background: var(--azul); color: var(--beige);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { overflow-wrap: anywhere; overflow-x: hidden; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--azul);
+    padding: 10px 16px; border-bottom: 3px solid var(--rosa); }
+  .barra { display: flex; gap: 10px; align-items: center; max-width: 760px; margin: 0 auto; }
+  .marca { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--amarillo);
+    white-space: nowrap; letter-spacing: .3px; text-decoration: none; }
+  .marca img { width: 40px; height: 40px; }
+  @media (max-width: 480px) { .marca span { display: none; } }
+  input[type=search] { flex: 1; font-size: 17px; padding: 10px 12px; border-radius: 10px;
+    border: 2px solid var(--borde); background: var(--panel); color: var(--beige); }
+  input[type=search]::placeholder { color: var(--suave); }
+  input[type=search]:focus { outline: none; border-color: var(--amarillo); }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 16px 60px; }
+  button, .boton { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--borde);
+    background: var(--panel); color: var(--beige); padding: 8px 14px; }
+  button.icono { padding: 8px 10px; background: transparent; border: none; font-size: 20px; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li { border-bottom: 1px solid var(--borde); }
+  .lista button { width: 100%; text-align: left; background: none; border: none; border-radius: 0;
+    padding: 12px 4px; display: flex; justify-content: space-between; gap: 12px; color: var(--beige); }
+  .lista button:hover { color: var(--amarillo); }
+  .lista .cod { color: var(--rosa); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .lista .alias { display: block; color: var(--suave); font-size: 13px; }
+  h1 { font-size: 28px; margin: 10px 0 2px; line-height: 1.2; color: var(--amarillo); }
+  h3 { color: var(--amarillo); font-size: 17px; margin: 18px 0 6px; }
+  .sub { color: var(--suave); font-size: 14px; margin: 0 0 14px; }
+  .cifras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 6px 0 4px; }
+  .cifra { background: var(--azul); border: 2px solid var(--rosa); border-radius: 12px; padding: 8px 14px; }
+  .cifra b { display: block; font-size: 24px; color: var(--amarillo); }
+  .cifra span { color: var(--beige); font-size: 13px; }
+  dl { margin: 0; }
+  dt { font-weight: 700; color: var(--amarillo); margin-top: 14px; }
+  dd { margin: 2px 0 0; }
+  /* Grupos desplegables */
+  details.grupo { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px;
+    margin: 12px 0; padding: 0; overflow: hidden; }
+  details.grupo > summary { list-style: none; cursor: pointer; padding: 14px 16px; font-size: 19px; font-weight: 800;
+    color: var(--azul); background: var(--amarillo); display: flex; justify-content: space-between; align-items: center; }
+  details.grupo.maridaje > summary { background: var(--rosa); color: #fff; }
+  details.grupo > summary::-webkit-details-marker { display: none; }
+  details.grupo > summary::after { content: "▾"; font-size: 22px; transition: transform .2s; }
+  details.grupo[open] > summary::after { transform: rotate(180deg); }
+  details.grupo > .cuerpo { padding: 8px 16px 16px; }
+  details.sub { background: var(--azul); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; margin: 12px 0 0; }
+  details.sub > summary { cursor: pointer; color: var(--amarillo); font-weight: 600; }
+  details.mas { margin: 2px 0 0; }
+  details.mas summary { cursor: pointer; color: var(--turquesa); font-size: 14px; }
+  .tipo { background: var(--azul); border-left: 4px solid var(--libro); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  .tipo.regla { border-left-color: var(--regla); }
+  .tipo b { color: var(--amarillo); }
+  .porque { font-style: italic; }
+  .tipo.regla b { color: var(--turquesa); }
+  .fuente { display: inline-block; font-size: 12px; color: var(--libro); margin-left: 4px; opacity: .85; }
+  .regla .fuente, .fuente.regla { color: var(--regla); }
+  .tiempos { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 620px) { .tiempos { grid-template-columns: 1fr 1fr; } }
+  .tiempo { background: var(--azul); border: 1px solid var(--borde); border-radius: 12px; padding: 10px 14px; }
+  .tiempo h4 { margin: 0 0 6px; font-size: 16px; color: var(--amarillo); }
+  .tiempo ul { margin: 0; padding-left: 18px; }
+  .tiempo li { margin: 4px 0; }
+  .tiempo li::marker { color: var(--rosa); }
+  .tiempo li.regla { color: var(--suave); }
+  .vacio { color: var(--suave); font-style: italic; }
+  .aviso { background: var(--azul); border: 1px solid var(--rosa); color: var(--beige); border-radius: 10px; padding: 8px 12px; margin: 10px 0; font-size: 15px; }
+  .leyenda { font-size: 13px; color: var(--suave); margin: 6px 0 10px; }
+  .leyenda i { font-style: normal; color: var(--libro); } .leyenda u { text-decoration: none; color: var(--regla); }
+  .centro { text-align: center; padding: 30px 10px; }
+  .centro img { width: 160px; height: 160px; }
+  .centro p { color: var(--beige); }
+  label.boton { display: inline-block; background: var(--rosa); color: #fff; font-weight: 700; border: none; padding: 12px 22px; }
+  .oculto { display: none !important; }
+  .volver { margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="marca" href="#" id="inicio"><img src="logo.png" alt=""><span>Tasting Beer</span></a>
+    <input id="buscar" type="search" placeholder="Busca un estilo (IPA, Dubbel, 10A…)" autocomplete="off" disabled>
+    <button class="icono" id="ajustes" title="Datos">⚙️</button>
+  </div>
+</header>
+<main id="vista"></main>
+
+<script>
+"use strict";
+const CLAVE = "tasting-beer-datos";
+const vista = document.getElementById("vista");
+const buscar = document.getElementById("buscar");
+let ESTILOS = [];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const rango = (r, suf = "") => (r ? (r[0] === r[1] ? `${r[0]}` : `${r[0]}–${r[1]}`) + suf : "Varía");
+
+function cargarGuardados() {
+  try {
+    const txt = localStorage.getItem(CLAVE);
+    if (!txt) return false;
+    ESTILOS = JSON.parse(txt).estilos;
+    return ESTILOS.length > 0;
+  } catch { return false; }
+}
+
+function pantallaCarga(mensaje = "") {
+  buscar.disabled = true;
+  vista.innerHTML = `
+    <div class="centro">
+      <img src="logo.png" alt="Catas Colaborativas">
+      <h1>Bienvenido</h1>
+      <p>Para empezar, carga tu archivo <b>tasting-beer-datos.json</b>.<br>
+      Solo se hace una vez en cada equipo: queda guardado aquí y funciona sin internet.</p>
+      <label class="boton">Elegir archivo<input id="archivo" type="file" accept=".json,application/json" class="oculto"></label>
+      ${mensaje ? `<div class="aviso">${esc(mensaje)}</div>` : ""}
+    </div>`;
+  document.getElementById("archivo").addEventListener("change", leerArchivo);
+}
+
+function leerArchivo(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const datos = JSON.parse(r.result);
+      if (!Array.isArray(datos.estilos)) throw new Error();
+      localStorage.setItem(CLAVE, r.result);
+      ESTILOS = datos.estilos;
+      inicio();
+    } catch { pantallaCarga("Ese archivo no es el de Tasting Beer. Prueba con tasting-beer-datos.json."); }
+  };
+  r.readAsText(f, "utf-8");
+}
+
+function inicio() {
+  buscar.disabled = false;
+  if (location.hash.length > 1) return mostrar(decodeURIComponent(location.hash.slice(1)));
+  listar(buscar.value);
+}
+
+function listar(q) {
+  const t = norm(q).trim();
+  // 1º: nombre, código, nombres alternativos o categoría. 2º: aparece en la descripción o los ejemplos.
+  const porNombre = ESTILOS.filter((e) => !t || norm([e.nombre, e.codigo, e.id, ...(e.alias || []), e.categoria].join(" ")).includes(t));
+  const porTexto = t ? ESTILOS.filter((e) => !porNombre.includes(e) && norm(e.buscable).includes(t)) : [];
+  const item = (e, nota) => {
+    const alias = (e.alias || []).find((a) => t && norm(a).includes(t) && norm(a) !== norm(e.nombre));
+    const linea = alias ? `También: ${alias}` : nota || (e.mosher && norm(e.mosher.titulo) !== norm(e.nombre) ? `Mosher: ${e.mosher.titulo}` : "");
+    return `<li><button data-id="${esc(e.id)}"><span>${esc(e.nombre)}${linea ? `<span class="alias">${esc(linea)}</span>` : ""}</span>
+      <span class="cod">${esc(e.codigo)}</span></button></li>`;
+  };
+  const total = porNombre.length + porTexto.length;
+  vista.innerHTML = `
+    <p class="sub">${t ? (total ? `${total} resultado(s)` : "Sin resultados. Prueba con otra palabra.") : `${ESTILOS.length} estilos. Escribe arriba para buscar.`}</p>
+    <ul class="lista">${porNombre.map((e) => item(e)).join("")}</ul>
+    ${porTexto.length ? `<h3>Aparece en la descripción de:</h3>
+    <ul class="lista">${porTexto.map((e) => item(e, "mencionada en la descripción o los ejemplos")).join("")}</ul>` : ""}`;
+  vista.querySelectorAll("[data-id]").forEach((b) => b.addEventListener("click", () => { location.hash = encodeURIComponent(b.dataset.id); }));
+}
+
+function campo(titulo, texto, frasesMax = 0) {
+  if (!texto) return "";
+  const fr = String(texto).split(/(?<=[.!?])\s+/);
+  if (!frasesMax || fr.length <= frasesMax) return `<dt>${titulo}</dt><dd>${esc(texto)}</dd>`;
+  return `<dt>${titulo}</dt><dd>${esc(fr.slice(0, frasesMax).join(" "))}
+    <details class="mas"><summary>ver más</summary>${esc(fr.slice(frasesMax).join(" "))}</details></dd>`;
+}
+
+function mostrar(id) {
+  const e = ESTILOS.find((x) => x.id === id);
+  if (!e) return listar("");
+  const m = e.maridaje;
+  const nombres = { picoteo: "🧀 Picoteo", entrante: "🥗 Entrada", fondo: "🍖 Plato de fondo", postre: "🍰 Postre" };
+  const libro = m.tipos.filter((t) => !t.fuente.startsWith("Regla"));
+  const reglas = m.tipos.filter((t) => t.fuente.startsWith("Regla"));
+  // Sugerencia + «:» + explicación de Mosher (sin la palabra «por qué»).
+  const conPorque = (x) => x.porque
+    ? `${esc(String(x.texto).replace(/[.\s]+$/, ""))}: <span class="porque">${esc(x.porque)}</span>`
+    : esc(x.texto);
+  const tipoHTML = (t) => `<div class="tipo ${t.fuente.startsWith("Regla") ? "regla" : ""}"><b>${esc(t.tipo)}:</b> ${conPorque(t)} <span class="fuente">${esc(t.fuente)}</span></div>`;
+  vista.innerHTML = `
+    <button class="volver" id="volver">← Volver</button>
+    <h1>${esc(e.nombre)}</h1>
+    <p class="sub">${esc(e.codigo)} · ${esc(e.categoria)}${e.mosher ? ` · Mosher: ${esc(e.mosher.titulo)}` : ""}${(e.alias || []).filter((a) => !e.mosher || a !== e.mosher.titulo).length ? ` · También: ${esc(e.alias.filter((a) => !e.mosher || a !== e.mosher.titulo).join(", "))}` : ""}</p>
+
+    <details class="grupo">
+      <summary>BJCP</summary>
+      <div class="cuerpo">
+        <div class="cifras">
+          <div class="cifra"><b>${e.abv ? rango(e.abv, " %") : esc(e.abv_texto || "Varía")}</b><span>Alcohol (ABV)</span></div>
+          <div class="cifra"><b>${e.ibu ? rango(e.ibu) : esc(e.ibu_texto || "Varía")}</b><span>Amargor (IBU)</span></div>
+        </div>
+        ${e.impresion ? `<p>${esc(e.impresion)}</p>` : ""}
+        <dl>
+          ${campo("👁️ Visual", e.visual, 2)}
+          ${campo("👃 Aroma", e.aroma, 2)}
+          ${campo("👅 Sabor", e.sabor, 2)}
+          ${campo("🔚 Retrogusto", e.retrogusto, 2)}
+          ${campo("🌾 Insumos", e.insumos, 2)}
+          ${campo("📜 Historia", e.historia)}
+        </dl>
+        <details class="sub"><summary>Más de la BJCP</summary><dl>
+          ${campo("Sensación en boca", e.boca)}${campo("Ejemplos comerciales", e.ejemplos)}
+          ${campo("Color (SRM)", e.srm ? rango(e.srm) : "")}
+        </dl></details>
+        <p class="leyenda">Fuente: ${esc(e.fuente_desc)}</p>
+      </div>
+    </details>
+
+    <details class="grupo maridaje">
+      <summary>Maridajes</summary>
+      <div class="cuerpo">
+        ${m.avisos.map((a) => `<div class="aviso">${esc(a)}</div>`).join("")}
+        <p class="leyenda"><i>■ amarillo</i> = lo dice Mosher · <u>■ turquesa</u> = regla del cap. 7 de Mosher aplicada al estilo</p>
+        <h3>Tipo de maridaje</h3>
+        ${libro.map(tipoHTML).join("")}
+        ${reglas.map(tipoHTML).join("")}
+        ${m.general.length ? `<p><b>En general:</b> ${esc(m.general.join("; "))}</p>` : ""}
+        <h3>Opciones</h3>
+        <div class="tiempos">
+          ${Object.keys(nombres).map((k) => `
+            <div class="tiempo"><h4>${nombres[k]}</h4>
+              ${m.tiempos[k].length ? `<ul>${m.tiempos[k].map((x) => `<li class="${x.regla ? "regla" : ""}">${conPorque(x)} <span class="fuente ${x.regla ? "regla" : ""}">${esc(x.fuente)}</span></li>`).join("")}</ul>`
+              : `<p class="vacio">El libro no indica.</p>`}
+            </div>`).join("")}
+        </div>
+        ${e.mosher ? `<details class="sub"><summary>Ficha de Mosher (p. ${e.mosher.pagina})</summary><dl>
+          ${campo("Origen", e.mosher.origen)}${campo("Sabor", e.mosher.sabor)}${campo("Aroma", e.mosher.aroma)}
+          ${campo("Balance", e.mosher.balance)}${campo("Estacionalidad", e.mosher.estacionalidad)}
+          ${campo("Marida con", e.mosher.marida)}${campo("Alcohol", e.mosher.alcohol)}${campo("Amargor", e.mosher.amargor)}${campo("Color", e.mosher.color)}
+        </dl></details>` : ""}
+      </div>
+    </details>`;
+  document.getElementById("volver").addEventListener("click", () => history.length > 1 ? history.back() : (location.hash = ""));
+  window.scrollTo(0, 0);
+}
+
+buscar.addEventListener("input", () => { if (location.hash) history.replaceState(null, "", location.pathname); listar(buscar.value); });
+window.addEventListener("hashchange", () => (ESTILOS.length ? inicio() : null));
+document.getElementById("ajustes").addEventListener("click", () => {
+  if (confirm("¿Cargar otro archivo de datos? (el actual se reemplaza)")) { localStorage.removeItem(CLAVE); ESTILOS = []; pantallaCarga(); }
+});
+
+if (cargarGuardados()) inicio(); else pantallaCarga();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
